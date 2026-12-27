@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: twiggy-genie-api
+    runtime: node
+    plan: free
+    buildCommand: npm ci --include=dev && npm run build --workspace=server
+    startCommand: node server/dist/index.js
+    initialDeployHook: node server/dist/db/setup.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CONFIRMATION_SECRET
+        generateValue: true
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: GEMINI_TIMEOUT_MS
+        value: "30000"
+      - key: AGENT_MAX_TOOL_TURNS
+        value: "8"
+      - key: AGENT_SESSION_TTL_MS
+        value: "1800000"
